@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>ARC</title>
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="56" y1="215" x2="462" y2="296">
+      <stop stop-color="#6FFFE2"/>
+      <stop offset=".34" stop-color="#7CCBFF"/>
+      <stop offset=".68" stop-color="#B09BFF"/>
+      <stop offset="1" stop-color="#F29CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="109" fill="#101321"/>
+  <g fill="url(#ink)" fill-rule="evenodd" transform="translate(22 0) skewX(-5)">
+    <path d="M37 338 86 174H143L192 338H145L137 306H91L83 338ZM100 270H128L114 214Z"/>
+    <path d="M201 338V174H271C312 174 334 194 334 229Q334 264 305 277L341 338H291L262 285H245V338ZM245 249H268Q290 249 290 229Q290 210 268 210H245Z"/>
+    <path d="M473 198 447 228Q433 211 417 211C395 211 387 230 387 256S395 301 417 301Q434 301 449 283L475 312Q454 341 414 341C366 341 342 307 342 256S368 171 415 171Q451 171 473 198Z"/>
+  </g>
+</svg>

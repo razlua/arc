@@ -1,0 +1,28 @@
+const {Resvg} = require('@resvg/resvg-js');
+const fs = require('node:fs');
+const path = require('node:path');
+process.chdir(path.join(__dirname, '..', 'assets'));
+const read = file => fs.readFileSync(file, 'utf8');
+const svg = read('Arc.svg');
+const tiny = read('Arc-small.svg');
+const render = (source, size) => new Resvg(source, {fitTo:{mode:'width', value:size}}).render().asPng();
+const sizes = [16,20,24,28,32,40,48,64,96,128,256];
+const buf = Buffer.alloc(6 + 16 * sizes.length);
+buf.writeUInt16LE(1,2);
+buf.writeUInt16LE(sizes.length,4);
+let offset = buf.length;
+const data = sizes.map((size,i) => {
+  const png = render(size <= 20 ? tiny : svg, size);
+  const p = 6 + i * 16;
+  buf[p] = buf[p+1] = size % 256;
+  buf.writeUInt16LE(1,p+4);
+  buf.writeUInt16LE(32,p+6);
+  buf.writeUInt32LE(png.length,p+8);
+  buf.writeUInt32LE(offset,p+12);
+  offset += png.length;
+  return png;
+});
+fs.writeFileSync('Arc.ico', Buffer.concat([buf,...data]));
+fs.writeFileSync('Arc.png',render(svg,512));
+fs.writeFileSync('Arc-1080.png',render(svg.replace('rx="109"','rx="0"'),1080));
+fs.writeFileSync('Arc-wordmark.png',render(svg.replace(/<rect [^>]+\/>/,''),1080));

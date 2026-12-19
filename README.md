@@ -50,6 +50,8 @@ cargo build --locked --release
 .\target\release\Arc.exe
 ~~~
 
+Before sharing a Windows build, run **.\tools\privacy-build.ps1** from the project root. It remaps build paths for Rust and its dependencies, runs the release tests and checks the executable for Windows user profile paths. Publish only the checked executable. Keep debug symbols and the rest of the build directory private.
+
 The Windows compatibility manifest is needed for layered child windows. The Rust modules separate playback (media and movie), GPU upload and presentation (gpu), Explorer integration (desktop), interface (ui) and lifecycle (app).
 
 
